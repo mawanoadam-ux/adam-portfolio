@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------
+   TAILWIND-FACING TOKENS (v4 CSS theme)
+   Generates utilities: bg-void, text-ink, border-line,
+   text-amber, font-display, font-mono, etc.
+--------------------------------------------------------- */
+@theme {
+  --color-void: #0a0b0d;
+  --color-panel: #131518;
+  --color-panel-raised: #1a1d22;
+  --color-line: #262a30;
+  --color-line-soft: #1c1f24;
+
+  --color-ink: #edebe4;
+  --color-ink-dim: #9a9da4;
+  --color-ink-faint: #5c5f66;
+
+  --color-amber: #f2a63a;
+  --color-amber-dim: #7a5a24;
+  --color-blue: #3aa0e8;
+  --color-blue-dim: #244a63;
+  --color-green: #4ade80;
+  --color-red: #e8544a;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+/* ---------------------------------------------------------
+   RAW CSS VARIABLES (for three.js / inline style consumers)
+--------------------------------------------------------- */
+:root {
+  --bg-void: #0a0b0d;        /* near-black graphite, base background */
+  --bg-panel: #131518;        /* deep charcoal panel */
+  --bg-panel-raised: #1a1d22; /* slightly raised panel */
+  --line: #262a30;            /* hairline borders on dark */
+  --line-soft: #1c1f24;
+
+  --ink: #edebe4;             /* off-white primary text */
+  --ink-dim: #9a9da4;         /* secondary text */
+  --ink-faint: #5c5f66;       /* tertiary / metadata */
+
+  --amber: #f2a63a;           /* industrial amber accent */
+  --amber-dim: #7a5a24;
+  --blue: #3aa0e8;            /* electric blue — technical data */
+  --blue-dim: #244a63;
+  --green: #4ade80;           /* operational status, used sparingly */
+  --red: #e8544a;             /* alarm state */
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-void);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Thin technical scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--bg-void); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--amber-dim); }
+
+::selection {
+  background: var(--amber);
+  color: var(--bg-void);
+}
+
+/* Visible focus states for accessibility — never suppressed */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Utility: technical hairline grid backdrop */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Technical panel: sharp-edged card with corner brackets that light up
+   on hover/focus, evoking a drawing crop-mark rather than a soft SaaS card. */
+.tech-panel {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--bg-panel);
+}
+.tech-panel::before,
+.tech-panel::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.tech-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--amber);
+  border-left: 2px solid var(--amber);
+}
+.tech-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--amber);
+  border-right: 2px solid var(--amber);
+}
+.tech-panel:hover::before,
+.tech-panel:hover::after,
+.tech-panel:focus-within::before,
+.tech-panel:focus-within::after {
+  opacity: 1;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Custom cursor hides native cursor on fine-pointer devices once mounted */
+.cursor-active, .cursor-active a, .cursor-active button {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  .cursor-active, .cursor-active a, .cursor-active button {
+    cursor: auto;
+  }
+}
