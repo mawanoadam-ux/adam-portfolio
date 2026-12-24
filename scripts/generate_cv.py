@@ -27,7 +27,7 @@ contact_style = ParagraphStyle('Contact', parent=styles['Normal'], fontName='Hel
                                 fontSize=9, textColor=DIM, leading=13)
 section_style = ParagraphStyle('Section', parent=styles['Normal'], fontName='Helvetica-Bold',
                                 fontSize=10.5, textColor=INK, leading=14,
-                                spaceBefore=7, spaceAfter=4)
+                                spaceBefore=6, spaceAfter=3)
 body_style = ParagraphStyle('Body', parent=styles['Normal'], fontName='Helvetica',
                              fontSize=9.5, textColor=DIM, leading=13.5, alignment=TA_LEFT)
 role_style = ParagraphStyle('Role', parent=styles['Normal'], fontName='Helvetica-Bold',
@@ -51,7 +51,7 @@ def build():
         '/home/claude/portfolio/public/assets/cv.pdf',
         pagesize=A4,
         leftMargin=20 * mm, rightMargin=20 * mm,
-        topMargin=11 * mm, bottomMargin=10 * mm,
+        topMargin=9 * mm, bottomMargin=8 * mm,
         title='Adam Mawano — CV',
         author='Adam Mawano',
     )
@@ -59,20 +59,20 @@ def build():
     story = []
 
     story.append(Paragraph('ADAM MAWANO', name_style))
-    story.append(Paragraph('ELECTROMECHANICAL ENGINEER — MINING, VENTILATION &amp; INDUSTRIAL DIGITALIZATION', title_style))
+    story.append(Paragraph('VENTILATION OFFICER, KAMOA-KAKULA — ELECTROMECHANICAL ENGINEER', title_style))
     story.append(Paragraph(
         'adamawano28@gmail.com &nbsp;·&nbsp; +243 973 322 705 &nbsp;·&nbsp; '
         'Kolwezi, Lualaba Province, DR Congo &nbsp;·&nbsp; linkedin.com/in/adam-mawano-428700225',
         contact_style,
     ))
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 4))
     story.append(section_rule())
 
     story.append(Paragraph('PROFESSIONAL SUMMARY', section_style))
     story.append(Paragraph(
-        'Electromechanical engineer (Bac+5) with hands-on experience in underground mine ventilation '
-        'monitoring, occupational hygiene surveillance and workplace air-quality compliance at the '
-        'Kamoa-Kakula Mining Complex. Builds real-time monitoring platforms and data models '
+        'Electromechanical engineer (Bac+5) and Ventilation Officer at the Kamoa-Kakula Mining Complex, '
+        'with hands-on experience in underground mine ventilation monitoring, occupational hygiene '
+        'surveillance and workplace air-quality compliance. Builds real-time monitoring platforms and data models '
         '(Python, Power BI, IIoT) alongside fieldwork, with a particular focus on turning ventilation '
         'and hygiene data into decisions supervisors can act on. Bilingual (French/English), '
         'Swahili-speaking, with a sound understanding of mining HSE legislation and a systematic '
@@ -100,9 +100,10 @@ def build():
 
     experience_block(
         'Kamoa Copper SA — Kamoa-Kakula Mining Complex, Kakula North',
-        'Ventilation &amp; Occupational Hygiene Professional Intern',
+        'Ventilation Officer',
         'Apr 2026 — Present',
         [
+            'Joined in April 2026 as a Ventilation &amp; Occupational Hygiene Professional Intern; now serving as Ventilation Officer.',
             'Monitor primary, auxiliary and booster fans across all active headings.',
             'Deploy and retrieve occupational hygiene sampling equipment for dust, gas and heat monitoring.',
             'Verify instrument calibration validity and escalate anomalies to the responsible engineer.',

@@ -37,12 +37,16 @@ export const experienceEntries: ExperienceEntry[] = [
     kind: 'work',
     org: 'Kamoa Copper SA — Kamoa-Kakula Mining Complex, Kakula North',
     role: {
-      en: 'Ventilation & Occupational Hygiene Professional Intern',
-      fr: "Stagiaire professionnel — Ventilation & Hygiène du Travail",
+      en: 'Ventilation Officer',
+      fr: 'Ventilation Officer',
     },
     location: 'Kakula North, DRC',
-    period: '2026 — present',
+    period: 'Apr 2026 — present',
     bullets: [
+      {
+        en: 'Joined in April 2026 as a Ventilation & Occupational Hygiene Professional Intern; now serving as Ventilation Officer.',
+        fr: "Arrivé en avril 2026 comme stagiaire professionnel Ventilation & Hygiène du Travail ; aujourd'hui Ventilation Officer.",
+      },
       {
         en: 'Monitor primary, auxiliary and booster fans across all active headings.',
         fr: "Surveillance des ventilateurs primaires, auxiliaires et boosters sur l'ensemble des chantiers actifs.",

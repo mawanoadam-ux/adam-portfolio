@@ -23,6 +23,7 @@ export interface Content {
     view: string
   }
   hero: {
+    role: string
     location: string
     headline: string
     tags: string[]
@@ -146,7 +147,8 @@ const en: Content = {
   },
   cursor: { view: 'View' },
   hero: {
-    location: 'Kolwezi · Lualaba Province · DR Congo',
+    role: 'Ventilation Officer · Kamoa Copper SA',
+    location: 'Kolwezi, DR Congo',
     headline: 'Electromechanical Engineer',
     tags: ['Mining', 'Mine Ventilation', 'Industrial Digitalization', 'IIoT'],
     body:
@@ -168,7 +170,7 @@ const en: Content = {
     eyebrow: 'About',
     title: 'Engineering with purpose',
     bio: [
-      "I'm an electromechanical engineer currently working in underground ventilation and occupational hygiene at the Kamoa-Kakula copper complex, in the Lualaba province of the DR Congo.",
+      "I'm an electromechanical engineer and Ventilation Officer at the Kamoa-Kakula copper complex, where I work on underground ventilation and occupational hygiene, in the Lualaba province of the DR Congo.",
       'My work sits between two worlds: the physical one — fans, ducts, instruments, calibration — and the digital one — the dashboards, data models and IIoT architectures I build to make that field data legible before it turns into a decision.',
       "Outside of my day-to-day role, I keep building: a real-time monitoring platform, a ventilation analytics model, and small tools that make my own learning and interview prep faster. I'm also interested in what a Congolese engineering identity looks like when it's built across both trades.",
     ],
@@ -331,7 +333,7 @@ const en: Content = {
     location: 'Kolwezi, Lualaba Province, DR Congo',
   },
   footer: {
-    role: 'Electromechanical Engineer — Mining & Industrial Digitalization',
+    role: 'Ventilation Officer, Kamoa-Kakula — Electromechanical Engineer',
     rights: 'All rights reserved.',
     backToTop: 'Back to top',
   },
@@ -356,7 +358,8 @@ const fr: Content = {
   },
   cursor: { view: 'Voir' },
   hero: {
-    location: 'Kolwezi · Province du Lualaba · RD Congo',
+    role: 'Ventilation Officer · Kamoa Copper SA',
+    location: 'Kolwezi, RD Congo',
     headline: 'Ingénieur Électromécanicien',
     tags: ['Mines', 'Ventilation minière', 'Digitalisation industrielle', 'IIoT'],
     body:
@@ -378,7 +381,7 @@ const fr: Content = {
     eyebrow: 'Profil',
     title: 'Une ingénierie qui a un sens',
     bio: [
-      "Je suis ingénieur électromécanicien, actuellement en poste sur la ventilation souterraine et l'hygiène du travail au complexe cuprifère de Kamoa-Kakula, dans la province du Lualaba, en RD Congo.",
+      "Je suis ingénieur électromécanicien et Ventilation Officer au complexe cuprifère de Kamoa-Kakula, où je travaille sur la ventilation souterraine et l'hygiène du travail, dans la province du Lualaba, en RD Congo.",
       "Mon travail se situe entre deux mondes : le monde physique — ventilateurs, gaines, instruments, étalonnage — et le monde numérique — les tableaux de bord, les modèles de données et les architectures IIoT que je construis pour rendre ces données de terrain lisibles avant qu'elles ne deviennent une décision.",
       "En dehors de mon poste, je continue de construire : une plateforme de monitoring en temps réel, un modèle d'analyse de la ventilation, et de petits outils pour accélérer mon propre apprentissage. Je m'intéresse aussi à ce que peut être une identité d'ingénieur congolais construite entre ces deux mondes.",
     ],
@@ -541,7 +544,7 @@ const fr: Content = {
     location: 'Kolwezi, Province du Lualaba, RD Congo',
   },
   footer: {
-    role: 'Ingénieur Électromécanicien — Mines & Digitalisation industrielle',
+    role: 'Ventilation Officer, Kamoa-Kakula — Ingénieur Électromécanicien',
     rights: 'Tous droits réservés.',
     backToTop: 'Retour en haut',
   },

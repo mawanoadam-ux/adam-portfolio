@@ -42,7 +42,9 @@ export default function Hero() {
             <span className="absolute inline-flex h-full w-full rounded-full bg-green opacity-60 animate-ping" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green" />
           </span>
-          {t.hero.location}
+          <span className="min-w-0">
+            <span className="text-ink">{t.hero.role}</span> · {t.hero.location}
+          </span>
         </motion.div>
 
         <motion.h1
